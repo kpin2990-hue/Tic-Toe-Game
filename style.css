@@ -1,0 +1,389 @@
+/* style.css */
+
+:root {
+  --bg-dark: #0b0f19;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.12);
+  --x-color: #22d3ee;
+  --x-glow: rgba(34, 211, 238, 0.45);
+  --o-color: #fb7185;
+  --o-glow: rgba(251, 113, 133, 0.45);
+  --win-color: #34d399;
+  --win-glow: rgba(52, 211, 153, 0.5);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Outfit", "Poppins", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at top left, #1e1b4b, var(--bg-dark) 55%, #1f122b);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Ambient floating background orbs */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  z-index: 0;
+  pointer-events: none;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 340px;
+  height: 340px;
+  background: #06b6d4;
+  top: -80px;
+  left: -80px;
+}
+
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  background: #e11d48;
+  bottom: -100px;
+  right: -80px;
+  animation-delay: -6s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.12); }
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.game-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 24px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--surface-border);
+  border-radius: 28px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Header */
+.game-header {
+  text-align: center;
+}
+
+.game-title {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #22d3ee, #a855f7, #fb7185);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(168, 85, 247, 0.25);
+}
+
+.game-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Controls bar */
+.controls-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mode-toggle {
+  flex: 1;
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.mode-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  border-radius: 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: scale(1.06);
+}
+
+/* Scoreboard */
+.scoreboard {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 8px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.score-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.score-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.score-card.player-x .score-value { color: var(--x-color); }
+.score-card.player-o .score-value { color: var(--o-color); }
+.score-card.draws .score-value { color: #cbd5e1; }
+
+.score-card.player-x.active {
+  border-color: var(--x-color);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.score-card.player-o.active {
+  border-color: var(--o-color);
+  box-shadow: 0 0 18px rgba(251, 113, 133, 0.22);
+  background: rgba(251, 113, 133, 0.08);
+}
+
+/* Status banner */
+#status {
+  width: 100%;
+  text-align: center;
+  color: var(--text-main);
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  padding: 11px 20px;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+#status.win {
+  color: var(--win-color);
+  border-color: var(--win-color);
+  background: rgba(52, 211, 153, 0.12);
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.25);
+}
+
+#status.draw {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+/* Game Board */
+#Board {
+  display: grid;
+  grid-template-columns: repeat(3, 102px);
+  grid-template-rows: repeat(3, 102px);
+  gap: 12px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--surface-border);
+  border-radius: 22px;
+  box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.cell {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 3.3rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cell:hover:not(.taken):not(.game-over) {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px) scale(1.03);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Ghost preview on hover */
+.board[data-turn="X"] .cell:hover:not(.taken):not(.game-over)::after {
+  content: "X";
+  color: var(--x-color);
+  opacity: 0.28;
+}
+
+.board[data-turn="O"] .cell:hover:not(.taken):not(.game-over)::after {
+  content: "O";
+  color: var(--o-color);
+  opacity: 0.28;
+}
+
+.cell:active:not(.taken):not(.game-over) {
+  transform: scale(0.95);
+}
+
+.cell.x {
+  color: var(--x-color);
+  text-shadow: 0 0 18px var(--x-glow);
+  animation: popIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cell.o {
+  color: var(--o-color);
+  text-shadow: 0 0 18px var(--o-glow);
+  animation: popIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cell.win-cell {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--win-color);
+  box-shadow: 0 0 24px var(--win-glow);
+  animation: winPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0.3; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes winPulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+/* Action Buttons */
+.action-buttons {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.28);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(139, 92, 246, 0.38);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--surface-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 450px) {
+  .game-container {
+    padding: 22px 16px;
+    gap: 14px;
+  }
+
+  .game-title {
+    font-size: 1.9rem;
+  }
+
+  #Board {
+    grid-template-columns: repeat(3, 84px);
+    grid-template-rows: repeat(3, 84px);
+    gap: 10px;
+  }
+
+  .cell {
+    font-size: 2.7rem;
+  }
+}
