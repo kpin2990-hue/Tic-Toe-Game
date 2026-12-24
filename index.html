@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <main class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">Tic Tac Game</h1>
+            <p class="game-subtitle">Classic Strategy &bull; Modern Arena</p>
+        </header>
+
+        <div class="controls-bar">
+            <div class="mode-toggle" role="group" aria-label="Game Mode">
+                <button class="mode-btn active" data-mode="pvp" id="mode-pvp">2 Players</button>
+                <button class="mode-btn" data-mode="ai" id="mode-ai">vs Computer</button>
+            </div>
+            <button class="icon-btn" id="sound-toggle" title="Toggle Sound" aria-label="Toggle Sound">
+                🔊
+            </button>
+        </div>
+
+        <section class="scoreboard" aria-label="Scoreboard">
+            <div class="score-card player-x active" id="card-x">
+                <span class="score-label">Player X</span>
+                <span class="score-value" id="score-x">0</span>
+            </div>
+            <div class="score-card draws" id="card-draw">
+                <span class="score-label">Draws</span>
+                <span class="score-value" id="score-draw">0</span>
+            </div>
+            <div class="score-card player-o" id="card-o">
+                <span class="score-label" id="label-o">Player O</span>
+                <span class="score-value" id="score-o">0</span>
+            </div>
+        </section>
+
+        <div id="status" role="status" aria-live="polite">Player X's Turn</div>
+
+        <div id="Board" class="board" role="grid" aria-label="Tic Tac Game Board">
+            <button class="cell" id="0" data-index="0" aria-label="Cell 1"></button>
+            <button class="cell" id="1" data-index="1" aria-label="Cell 2"></button>
+            <button class="cell" id="2" data-index="2" aria-label="Cell 3"></button>
+            <button class="cell" id="3" data-index="3" aria-label="Cell 4"></button>
+            <button class="cell" id="4" data-index="4" aria-label="Cell 5"></button>
+            <button class="cell" id="5" data-index="5" aria-label="Cell 6"></button>
+            <button class="cell" id="6" data-index="6" aria-label="Cell 7"></button>
+            <button class="cell" id="7" data-index="7" aria-label="Cell 8"></button>
+            <button class="cell" id="8" data-index="8" aria-label="Cell 9"></button>
+        </div>
+
+        <div class="action-buttons">
+            <button id="reset" class="btn-primary">New Round</button>
+            <button id="reset-scores" class="btn-secondary">Reset Scores</button>
+        </div>
+    </main>
+
+    <script src="./first.js"></script>
+</body>
+</html>
